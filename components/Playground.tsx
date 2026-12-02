@@ -41,6 +41,8 @@ import { mdToHtml } from "@/lib/md";
 type AlloyModule = {
   default: (input?: { module_or_path: string }) => Promise<unknown>;
   runtime: () => string;
+  // Absent from a wasm built before the runtime became a folder.
+  runtime_modules?: () => string;
   set_source: (src: string) => string;
   to_source: (offset: number) => number;
   to_check: (offset: number) => number;
@@ -598,7 +600,17 @@ export default function Playground() {
           console.warn(problem);
         }
 
-        luau.ccall("alloy_set_module", null, ["string", "string"], ["alloy", alloyRef.current?.runtime() ?? ""]);
+        // The runtime is a folder of modules, and the analyzer takes each
+        // one by its name. A wasm from before that gives one module.
+        const alloy = alloyRef.current;
+        const modules: [string, string][] = alloy?.runtime_modules
+          ? JSON.parse(alloy.runtime_modules())
+          : [["alloy", alloy?.runtime() ?? ""]];
+
+        for (const [name, text] of modules) {
+          luau.ccall("alloy_set_module", null, ["string", "string"], [name, text]);
+        }
+
         luauRef.current = luau;
         setStatus((s) => ({ ...s, analyzer: problem ? "partial" : "ready" }));
         analyze(view);
