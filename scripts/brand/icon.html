@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- The site icon: the mark on the ground of the site, so it reads on a
+     light tab bar and on a dark one. `npm run brand` renders this page
+     to public/icon.png, with round corners, and to public/apple-icon.png,
+     as a full square that iOS rounds itself. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Alloy icon</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: transparent;
+      }
+
+      .tile {
+        position: relative;
+        width: 100vw;
+        height: 100vw;
+        background: #120f1e;
+      }
+
+      .round .tile {
+        border-radius: 22%;
+      }
+
+      img {
+        position: absolute;
+        inset: 9%;
+        width: 82%;
+        height: 82%;
+      }
+
+      /* mark-a.png is purple. The filter turns it white. */
+      .a {
+        filter: brightness(0) invert(1);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tile">
+      <img class="a" src="../../public/mark-a.png" alt="" />
+      <img src="../../public/mark-diamond.png" alt="" />
+    </div>
+  </body>
+</html>

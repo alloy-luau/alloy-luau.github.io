@@ -1,6 +1,6 @@
 # Alloy
 
-> Alloy is a strict superset of Luau that compiles to plain Luau, line for line. Every Luau file is already an Alloy file. Alloy adds structs, enums, traits, pattern matching, safe access operators, async and await, typed remotes for Roblox, macros, attributes, and a strict checker, and emits fixed Luau on the same lines, so stack traces and diffs still point at the source.
+> Alloy is a strict superset of Luau that compiles to Luau. Every Luau file is already an Alloy file. Alloy adds structs, enums, traits, pattern matching, safe access operators, async and await, typed remotes for Roblox, macros, attributes, and a strict checker, and emits fixed Luau on the same lines, so stack traces and diffs still point at the source.
 
 The compiler is `alloy` (Rust); the language server is `alloy-lsp`, a proxy over luau-lsp; the editor extension is for VS Code. Files are `.aly`, `.alx` for markup, and `.d.aly` for declarations. The project file is `alloy.toml`.
 

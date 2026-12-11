@@ -119,7 +119,7 @@ const TOPICS: { name: string; group: GroupSlug; slug: string; title: string; anc
 
 /** The hand-written pages, whose text is in components/DocsProse.tsx. */
 const PROSE: { id: string; group: GroupSlug; title: string; summary: string; after?: string }[] = [
-  { id: "install", group: "getting-started", title: "Install", summary: "Build the compiler, the language server, and the VS Code extension." },
+  { id: "install", group: "getting-started", title: "Install", summary: "Install the compiler and the language server, or build them from the repository." },
   { id: "first-project", group: "getting-started", title: "A first project", summary: "`alloy init`, a first source file, and a build that Rojo can sync." },
   { id: "editor", group: "getting-started", title: "The editor", summary: "The language server: a proxy over luau-lsp that maps its answers onto Alloy lines." },
   { id: "doc", group: "tooling", title: "alloy doc", summary: "Prints one page of these docs on the terminal.", after: "test" },

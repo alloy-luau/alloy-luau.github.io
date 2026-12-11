@@ -1,18 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans, JetBrains_Mono, Syne } from "next/font/google";
+import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 
 import GlassLens from "@/components/GlassLens";
 import LensFilter from "@/components/LensFilter";
 import Nav from "@/components/Nav";
-import { SITE, version } from "@/lib/content";
+import { SITE } from "@/lib/content";
 
 import "./globals.css";
 
-const syne = Syne({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--font-syne" });
 const plex = IBM_Plex_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-plex",
 });
@@ -20,7 +19,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variab
 
 const TITLE = "Alloy · A strict superset of Luau";
 const DESCRIPTION =
-  "Alloy adds structs, enums, traits, pattern matching, safe access, async, typed remotes, and a strict checker to Luau, and compiles every file to plain Luau on the same lines. One binary, one language server, one VS Code extension.";
+  "Alloy is a strict superset of Luau. It adds structs, enums, traits, pattern matching, safe access, async functions, and typed remotes, and it compiles each file to Luau on the same lines.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -69,9 +68,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/alloy-embed-banner.png",
-        width: 2400,
-        height: 1260,
-        alt: "Alloy: a strict superset of Luau that compiles to plain Luau, line for line",
+        width: 1200,
+        height: 630,
+        alt: "Alloy, a strict superset of Luau that compiles to Luau on the same lines",
       },
     ],
   },
@@ -82,9 +81,8 @@ export const metadata: Metadata = {
     images: ["/alloy-embed-banner.png"],
   },
   icons: {
-    icon: [{ url: "/aly-symbol.png", type: "image/png" }],
-    apple: [{ url: "/aly-symbol.png", sizes: "1024x1024", type: "image/png" }],
-    shortcut: ["/aly-symbol.png"],
+    icon: [{ url: "/icon.png", sizes: "512x512", type: "image/png" }],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
   robots: {
     index: true,
@@ -102,13 +100,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${syne.variable} ${plex.variable} ${mono.variable}`}>
+    <html lang="en" className={`${plex.variable} ${mono.variable}`}>
       <body>
         <LensFilter />
         <GlassLens />
-        {/* One bar for the whole site. It survives every navigation, so
-            the pill springs from the old tab to the new one. */}
-        <Nav version={version} />
+        <Nav />
         {children}
       </body>
     </html>

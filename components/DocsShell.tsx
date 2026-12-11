@@ -251,7 +251,7 @@ export default function DocsShell({
         <button
           type="button"
           onClick={() => drawer.current?.showModal()}
-          className="glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] text-ink"
+          className="glass inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-[13px] text-ink"
           aria-haspopup="dialog"
         >
           <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
@@ -274,11 +274,11 @@ export default function DocsShell({
         }}
       >
         <div className="flex items-center justify-between px-4 pt-4">
-          <span className="eyebrow">Docs</span>
+          <span className="text-[14px] font-semibold text-ink">Docs</span>
           <button
             type="button"
             onClick={() => drawer.current?.close()}
-            className="glass inline-flex h-8 w-8 items-center justify-center rounded-full"
+            className="glass inline-flex h-8 w-8 items-center justify-center rounded-lg"
             aria-label="Close the docs menu"
           >
             <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">

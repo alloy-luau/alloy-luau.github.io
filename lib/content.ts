@@ -147,55 +147,50 @@ export const current: Data = dataset(docsJson, slidesJson);
 
 export const { version, entries, lints, lintGroups, slides, stdItems, entry, topic, referenceGroups } = current;
 
-/** The strictness contracts, for the landing page and the book. */
-export const contracts: { title: string; body: string; code: string; icon: string }[] = [
+/** The checks the compiler adds to strict mode, for the landing page
+ *  and the strict page of the docs. */
+export const contracts: { title: string; body: string; code: string }[] = [
   {
-    icon: "match",
     title: "Exhaustive match",
     body: "A match with no default covers every variant. The error names the one with no arm.",
-    code: "match msg with\n    case Join(p) then greet(p)\n    case Chat(p, t) then say(p, t)\nend\n-- `Msg` has no arm for `Leave`; add it or a `default` arm",
+    code: "match msg with\n    case Join(p) then greet(p)\n    case Chat(p, t) then say(p, t)\nend\n-- `Msg` has no arm for `Leave`;\n-- add it or a `default` arm",
   },
   {
-    icon: "struct",
     title: "Struct construction",
     body: "The fields form sets every field without a default and names no field the struct lacks.",
     code: "struct P\n    x: number\n    y: number = 0\nend\nlocal a = new P { y = 1 }\n-- `new P { ... }` leaves `x` unset",
   },
   {
-    icon: "trait",
     title: "Trait contract",
     body: "An impl writes every method the trait declares without a body, with the trait's arity.",
-    code: "trait Shape\n    function area(self): number\nend\nimpl Shape for Sq\nend\n-- `impl Shape for Sq` does not write `area`",
+    code: "trait Shape\n    function area(self): number\nend\nimpl Shape for Sq\nend\n-- `impl Shape for Sq` does not\n-- write `area`",
   },
   {
-    icon: "sealed",
     title: "Sealed structs",
-    body: "A struct is open: a typo in a field name makes a new key in silence. @sealed makes it an error, at runtime and at check time. A `read` field is the one that cannot be written.",
-    code: "@sealed\nstruct Config\n    volume: number\nend\nlocal c = new Config { volume = 1 }\nc.volume = 2  -- fine: declared\nc.volme = 2   -- error: Config has no field volme",
+    body: "A struct is open, so a typo in a field name makes a new key and reports nothing. `@sealed` makes that write an error, at runtime and at check time.",
+    code: "@sealed\nstruct Config\n    volume: number\nend\nlocal c = new Config { volume = 1 }\nc.volume = 2  -- fine: declared\nc.volme = 2\n-- error: Config has no field volme",
   },
   {
-    icon: "wire",
     title: "Wire types",
     body: "A remote carries data. A function, a thread, a Future, or a Signal in a parameter is an error.",
-    code: "remote Ping(cb: () -> ()) from client\n-- parameter `cb` has type `() -> ()`, which is a\n-- function type; a remote carries only data",
+    code: "remote Ping(cb: () -> ()) from client\n-- parameter `cb` has type `() -> ()`,\n-- which is a function type; a remote\n-- carries only data",
   },
 ];
 
-/** The commands, for the landing page and the book. */
+/** The commands of `alloy --help`, for the landing page. */
 export const commands: [string, string][] = [
-  ["alloy build", "the project of the nearest alloy.toml"],
-  ["alloy build file.aly", "one file to stdout; --check for what luau-lsp sees"],
-  ["alloy check", "compile everything, write nothing, report errors and lints"],
-  ["alloy flux", "the compile, the type check, and every lint; --fix rewrites"],
-  ["alloy lint", "the lints alone; -W, -A, -D set a level for the run"],
-  ["alloy fmt", "format the sources in place; --check writes nothing"],
-  ["alloy test --run", "a lest spec per source with a @test, then lest; --watch, --coverage"],
-  ["alloy doc strict", "an article; `alloy doc` lists every topic"],
-  ["alloy mcp", "the same docs for a coding agent, over MCP"],
-  ["alloy init", "alloy.toml, .luaurc, and .config.luau"],
-  ["alloy migrate", "alloy.toml rewritten as .config.aly, with its keys and comments"],
-  ["rojo serve .alloy/build.project.json", "the compiled tree, from the [mount] table"],
-  ["alloy self install", "alloy and alloy-lsp into ~/.alloy/bin; self update fetches a release"],
+  ["alloy init", "Writes `alloy.toml` and one Luau configuration."],
+  ["alloy build", "Compiles the project. `-W` builds again after each change."],
+  ["alloy check", "Compiles, writes nothing, and reports errors and lints."],
+  ["alloy flux", "Compiles, type-checks, and lints. `--fix` applies the rewrites."],
+  ["alloy lint", "Runs the lints alone."],
+  ["alloy fmt", "Formats the sources in place."],
+  ["alloy test", "Writes one lest spec for each source with a `@test`. `--run` runs them."],
+  ["alloy doc <topic>", "Explains a keyword, an operator, a lint, or an article."],
+  ["alloy mcp", "Serves the docs to a coding agent over MCP."],
+  ["alloy migrate", "Rewrites `alloy.toml` as `.config.aly`."],
+  ["alloy ingot", "Scaffolds, inspects, or runs an extension."],
+  ["alloy self", "Installs, updates, or removes the binaries."],
 ];
 
 /** The day each piece of content last changed, by its key: `entry:<key>`,

@@ -21,8 +21,8 @@ export const intro: ReactNode = (
       exhaustive matches, complete struct construction, implemented traits, sealed structs, and data-only remotes.
     </p>
     <p>
-      The design rule is short. A feature earns its place when it removes a pattern that Roblox code writes by hand, has
-      one fixed emit, and adds no line. <code>alloy doc</code> prints any page of these docs on the terminal.
+      A feature enters the language when it removes a pattern that Roblox code writes by hand, has one fixed emit, and
+      adds no line. <code>alloy doc</code> prints any page of these docs on the terminal.
     </p>
   </div>
 );
@@ -32,8 +32,17 @@ export const prose: Record<string, ReactNode> = {
     <>
       <div className="prose">
         <p>
-          The build script compiles every crate and the VS Code extension. It then installs <code>alloy</code> and{" "}
-          <code>alloy-lsp</code> into <code>~/.alloy/bin</code>. Put that directory on your PATH.
+          Cargo installs the compiler, <code>alloy</code>, and the language server, <code>alloy-lsp</code>. Each{" "}
+          <a href="https://github.com/alloy-luau/alloy/releases">release on GitHub</a> also has a zip for each platform
+          with both binaries.
+        </p>
+      </div>
+      {shell("cargo install alloy-luau alloy-luau-lsp\nalloy --version")}
+      <div className="prose">
+        <p>
+          To build from a checkout of the repository, run the build script. It compiles every crate and the VS Code
+          extension. It then installs <code>alloy</code> and <code>alloy-lsp</code> into <code>~/.alloy/bin</code>. Put
+          that directory on your PATH.
         </p>
       </div>
       {shell(

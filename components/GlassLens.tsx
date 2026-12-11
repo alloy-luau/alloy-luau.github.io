@@ -26,11 +26,11 @@ const CHROMA = 0.05;
 const RES = 128;
 /** The largest surface that gets the lens, in CSS px of area. A bigger
  *  one takes a plain GPU blur: an SVG backdrop filter renders on the
- *  CPU every frame its backdrop moves, and the big cards sit over the
- *  moving lava. */
+ *  CPU every frame its backdrop moves, and the page scrolls under a
+ *  big card. */
 const MAX_LENS_AREA = 60000;
 
-const SELECTOR = ".glass, .icon-seat";
+const SELECTOR = ".glass";
 
 /** The signed distance from `(x, y)` to a rounded rectangle centered
  *  at the origin with half size `(hx, hy)` and corner radius `r`. */
@@ -105,11 +105,7 @@ function mapFor(w: number, h: number, radius: number): string {
 }
 
 function blurFor(el: Element): number {
-  if (el.classList.contains("icon-seat")) return 2;
-  if (el.classList.contains("nav-pill") || el.classList.contains("chip")) return 1.5;
-  if (el.classList.contains("search")) return 2;
-
-  return 3;
+  return el.classList.contains("search") ? 2 : 3;
 }
 
 export default function GlassLens() {
@@ -195,9 +191,8 @@ export default function GlassLens() {
         <feComposite in="r" in2="gb" operator="arithmetic" k2="1" k3="1"/>
       `;
       defs.appendChild(f);
-      // A tinted control keeps its own hue; a clear one gets a little
-      // more color from what it bends.
-      const value = el.classList.contains("nav-pill") ? `url(#${id})` : `url(#${id}) saturate(125%)`;
+      // A little more color from what the glass bends.
+      const value = `url(#${id}) saturate(125%)`;
       (el as HTMLElement).style.setProperty("backdrop-filter", value);
       (el as HTMLElement).style.setProperty("-webkit-backdrop-filter", value);
     };
@@ -230,7 +225,7 @@ export default function GlassLens() {
 
     attach();
 
-    // Elements that mount later, such as the moving nav pill.
+    // Elements that mount later, such as the cards of a new page.
     const mutations = new MutationObserver(attach);
     mutations.observe(document.body, { childList: true, subtree: true });
 

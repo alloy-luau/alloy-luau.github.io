@@ -47,7 +47,7 @@ export function Pager({ docs, page }: { docs: Docs; page: Page }) {
   return (
     <nav aria-label="Previous and next pages" className="pager">
       {prev ? (
-        <Link href={prev.path} className="card pager-link" rel="prev">
+        <Link href={prev.path} className="glass pager-link" rel="prev">
           <small>← Previous</small>
           <span>{prev.title}</span>
         </Link>
@@ -55,7 +55,7 @@ export function Pager({ docs, page }: { docs: Docs; page: Page }) {
         <span />
       )}
       {next ? (
-        <Link href={next.path} className="card pager-link pager-next" rel="next">
+        <Link href={next.path} className="glass pager-link pager-next" rel="next">
           <small>Next →</small>
           <span>{next.title}</span>
         </Link>
@@ -104,7 +104,7 @@ function StdEntry({ entry: e }: { entry: Entry }) {
         <nav className="member-index" aria-label={`${e.key} members`}>
           {groups.flatMap((g) =>
             g.members.map((m) => (
-              <a key={`${g.kind}-${m.name}`} href={`#${m.name}`} className="chip glass">
+              <a key={`${g.kind}-${m.name}`} href={`#${m.name}`}>
                 {m.name}
               </a>
             )),
@@ -156,7 +156,7 @@ function Category({ docs, page, slug }: { docs: Docs; page: Page; slug: string }
           docs.data.lintGroups.map((g) => (
             <section key={g.name} data-filter-group className="mb-8">
               <h2 id={g.name} data-toc={g.name} className="display mb-1 text-[20px] font-bold">
-                {g.name} <span className="chip ml-2 text-[11px]">{g.lints.length}</span>
+                {g.name} <span className="ml-1 text-[14px] font-normal text-muted">{g.lints.length}</span>
               </h2>
               <div className="prose">
                 <p>{md(g.summary)}</p>
@@ -243,7 +243,7 @@ export function PageBody({ docs, page }: { docs: Docs; page: Page }) {
                 <article key={c.title} className="overflow-hidden rounded-xl border border-line bg-panel">
                   <div className="p-4">
                     <h3 className="display m-0 mb-1 text-[16px] font-bold">{c.title}</h3>
-                    <p className="m-0 text-[14px] text-ink-2">{c.body}</p>
+                    <p className="card-copy m-0 text-[14px] text-ink-2">{md(c.body)}</p>
                   </div>
                   <CodePane code={c.code} mode="alloy" className="rounded-none border-0 border-t" />
                 </article>
@@ -290,12 +290,10 @@ export function PageBody({ docs, page }: { docs: Docs; page: Page }) {
 
       return (
         <>
-          <div className="mb-5 flex flex-wrap gap-2">
-            <Link href={`${docs.home}reference/lints/#${l.group}`} className="chip no-underline">
-              {l.group}
-            </Link>
-            <span className="chip">{l.default === "strict" ? "off until [lint] strict" : l.default}</span>
-          </div>
+          <p className="mb-5 text-[13.5px] text-muted">
+            Group <Link href={`${docs.home}reference/lints/#${l.group}`}>{l.group}</Link> · Default{" "}
+            <span className="font-mono text-ink-2">{l.default === "strict" ? "off until [lint] strict" : l.default}</span>
+          </p>
           <div className="prose">
             <p>
               <b>{md(`${l.summary.charAt(0).toUpperCase()}${l.summary.slice(1)}.`)}</b>

@@ -49,8 +49,8 @@ export default async function CodePane({
     <div className={`overflow-hidden rounded-[10px] border border-line ${className}`}>
       {label ? (
         <div
-          className={`flex items-center justify-between px-4 py-2 font-mono text-[11px] uppercase tracking-[0.12em] ${
-            emit ? "bg-code-emit text-accent-ink" : "bg-code-bg text-accent-ink"
+          className={`flex items-center justify-between px-4 py-2 text-[12.5px] font-medium text-ink-2 ${
+            emit ? "bg-code-emit" : "bg-code-bg"
           } border-b border-line`}
         >
           <span className="flex items-center gap-2">
@@ -61,7 +61,7 @@ export default async function CodePane({
             })()}
             {label}
           </span>
-          {note ? <b className="font-medium normal-case tracking-normal opacity-70">{note}</b> : null}
+          {note ? <span className="font-mono text-[12px] font-normal text-muted">{note}</span> : null}
         </div>
       ) : null}
       <pre

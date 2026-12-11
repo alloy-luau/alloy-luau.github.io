@@ -15,6 +15,7 @@
     "content:slides": "node scripts/slides.mjs",
     "content:grammars": "node scripts/grammars.mjs",
     "content:rfcs": "node scripts/rfcs.mjs",
+    "brand": "node scripts/brand.mjs",
     "review": "node review.mjs shots",
     "review:lens": "node review-lens.mjs shots",
     "perf": "node perf.mjs",
