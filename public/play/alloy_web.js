@@ -110,7 +110,7 @@ export function hover(offset) {
 }
 
 /**
- * The runtime the check artifact requires as `@alloy`.
+ * The runtime as one chunk, for the VM that runs the ship artifact.
  * @returns {string}
  */
 export function runtime() {
@@ -119,6 +119,29 @@ export function runtime() {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         wasm.runtime(retptr);
+        var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+        var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+        deferred1_0 = r0;
+        deferred1_1 = r1;
+        return getStringFromWasm0(r0, r1);
+    } finally {
+        wasm.__wbindgen_add_to_stack_pointer(16);
+        wasm.__wbindgen_export(deferred1_0, deferred1_1, 1);
+    }
+}
+
+/**
+ * The modules of the runtime for the analyzer, as a JSON list of
+ * `[name, text]`. The check artifact requires `@alloy`, the module
+ * `alloy`, and each text requires another module by its name.
+ * @returns {string}
+ */
+export function runtime_modules() {
+    let deferred1_0;
+    let deferred1_1;
+    try {
+        const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+        wasm.runtime_modules(retptr);
         var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
         var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
         deferred1_0 = r0;

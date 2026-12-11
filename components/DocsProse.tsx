@@ -43,11 +43,12 @@ export const prose: Record<string, ReactNode> = {
         <p>
           The candidate has no <code>alloy-lsp</code>. The language server is a command of the compiler,{" "}
           <code>alloy lsp</code>, and an editor extension starts it. <code>alloy</code> no longer installs or updates
-          itself. Cargo does that, or a tool manager: Rokit or Ember.
+          itself. Cargo does that, or a tool manager: Rokit or Ember. The VS Code extension starts{" "}
+          <code>alloy lsp</code> from its version 0.4.0, and the Zed extension from 0.2.0.
         </p>
       </div>
       {shell(
-        "cargo install alloy-luau --version 0.3.0-rc\nrokit add alloy-luau/alloy@0.3.0-rc                 # Rokit, into rokit.toml\nembr tool add alloy-luau/alloy --version 0.3.0-rc   # Ember, into ember.toml; then `embr install`\nalloy --version",
+        "cargo install alloy-luau --version 0.3.0-rc.2\nrokit add alloy-luau/alloy@0.3.0-rc.2                 # Rokit, into rokit.toml\nembr tool add alloy-luau/alloy --version 0.3.0-rc.2   # Ember, into ember.toml; then `embr install`\nalloy --version",
       )}
       <div className="prose">
         <p>
