@@ -2,7 +2,8 @@
 
 Four routes: the landing page at `/`, the docs at `/docs`, the
 playground at `/play`, and the merged proposals at `/rfcs`. Next.js with
-TypeScript, Tailwind, and Framer Motion. The build is a static export.
+TypeScript and Tailwind. Framer Motion drives one effect, the tilt of
+the cards on the landing page. The build is a static export.
 
 ```sh
 npm ci
@@ -43,7 +44,7 @@ The script keeps the list in order:
 
 For the default release the script also copies the two files to
 `content/docs.json` and `content/slides.json`. The landing page, the
-playground, and the version in the top bar read those. A chapter is
+playground, and the version in the footer read those. A chapter is
 written in `content/slides.json`, in its `src`; the emit is not written
 by hand.
 
@@ -93,6 +94,12 @@ change up.
 `npm run lint` runs Biome over the sources. `npm run typecheck` runs
 `tsc --noEmit`.
 
+`npm run brand` renders the link preview and the two site icons from
+the HTML pages in `scripts/brand`, with headless Chrome, into `public/`.
+Run it after a change to one of those pages or to the mark. The mark is
+two files on one canvas, `public/mark-a.png` and
+`public/mark-diamond.png`. The site draws the A in white through a mask.
+
 `npm run review` drives Chrome through puppeteer-core against the
 served site at `http://127.0.0.1:1750` and writes element screenshots,
 hover states included, to `shots/`. `npm run review:lens` does the same
@@ -105,5 +112,5 @@ site in headless Chrome. Headless has no GPU, so a drop there points at
 work that a real display would also feel.
 
 `npm run review:firefox` drives Firefox through WebDriver BiDi and
-checks that the nav pill moves, the Docs link navigates, and the glass
-falls back to a blur there.
+checks that the Docs link navigates and that the glass falls back to a
+blur there.

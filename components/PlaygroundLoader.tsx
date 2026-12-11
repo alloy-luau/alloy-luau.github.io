@@ -7,7 +7,7 @@ import dynamic from "next/dynamic";
 const Playground = dynamic(() => import("./Playground"), {
   ssr: false,
   loading: () => (
-    <div className="mx-auto max-w-[1400px] px-5 py-10 font-mono text-[13px] text-muted">Loading the playground…</div>
+    <div className="mx-auto max-w-[1400px] px-5 py-10 text-[14px] text-muted">The playground loads the compiler.</div>
   ),
 });
 

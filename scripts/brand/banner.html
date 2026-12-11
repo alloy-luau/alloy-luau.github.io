@@ -1,0 +1,129 @@
+<!doctype html>
+<!-- The link preview of the site, 1200 x 630. `npm run brand` renders
+     this page to public/alloy-embed-banner.png. The fonts are the two
+     the site loads, from the same source. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Alloy link preview</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=block"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      body {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        /* One soft glow behind the mark, over a flat ground. */
+        background:
+          radial-gradient(520px 420px at 956px 318px, rgba(122, 88, 224, 0.22), transparent 70%),
+          #0e0b18;
+        color: #fff;
+        font-family: "IBM Plex Sans", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .bar {
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 6px;
+        background: linear-gradient(90deg, #b9a3f7, #7a58e0);
+      }
+
+      .text {
+        position: absolute;
+        left: 72px;
+        top: 0;
+        bottom: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+      }
+
+      .pill {
+        padding: 9px 20px 10px;
+        border-radius: 999px;
+        background: rgba(236, 231, 250, 0.08);
+        font-size: 21px;
+        font-weight: 600;
+        color: #ece7fa;
+      }
+
+      h1 {
+        margin: 22px 0 20px -4px;
+        font-size: 124px;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.035em;
+      }
+
+      .is {
+        font-size: 31px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .fact {
+        margin-top: 10px;
+        font-size: 27px;
+        color: #bdb4d8;
+      }
+
+      .links {
+        display: flex;
+        gap: 12px;
+        margin-top: 38px;
+      }
+
+      /* The mark on a badge: a rounded square a step lighter than the
+         ground. The A is mark-a.png turned white by the filter. */
+      .badge {
+        position: absolute;
+        right: 84px;
+        top: 158px;
+        width: 320px;
+        height: 320px;
+        border-radius: 76px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: #1a1530;
+      }
+
+      .badge img {
+        position: absolute;
+        inset: 46px;
+        width: 228px;
+        height: 228px;
+      }
+
+      .badge .a {
+        filter: brightness(0) invert(1);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bar"></div>
+    <div class="text">
+      <span class="pill">alloy-luau.github.io</span>
+      <h1>Alloy</h1>
+      <p class="is">A strict superset of Luau that compiles to Luau.</p>
+      <p class="fact">The output keeps every line number.</p>
+      <div class="links">
+        <span class="pill">github.com/alloy-luau/alloy</span>
+        <span class="pill">discord.gg/3QWn9ZTcxC</span>
+      </div>
+    </div>
+    <div class="badge">
+      <img class="a" src="../../public/mark-a.png" alt="" />
+      <img src="../../public/mark-diamond.png" alt="" />
+    </div>
+  </body>
+</html>

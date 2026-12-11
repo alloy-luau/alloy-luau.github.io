@@ -1,23 +1,22 @@
-/** The icon from aly-symbol.png, as its two layers on one canvas: the
- *  A and the diamond, each in the icon's own purple render. The diamond
- *  can turn once on load, or under the pointer. */
+/** The Alloy mark: the A in white, through a mask of `mark-a.png`, and
+ *  the purple diamond of `mark-diamond.png` in its counter. Both files
+ *  share one 1024 px canvas, so the two layers line up at any size.
+ *
+ *  Beside the word "Alloy" the mark is decoration and takes no text.
+ *  Where it stands alone, `alt` names it. */
 export default function BrandMark({
-  size = 260,
-  spin = "none",
+  size = 24,
+  alt = "",
   className = "",
 }: {
   size?: number;
-  spin?: "none" | "once" | "hover";
+  alt?: string;
   className?: string;
 }) {
   return (
-    <span
-      className={`brandmark brandmark-${spin} ${className}`}
-      style={{ width: size }}
-      aria-hidden="true"
-    >
-      <img className="brandmark-a" src="/mark-a.png" alt="" />
-      <img className="brand-diamond" src="/mark-diamond.png" alt="" />
+    <span className={`brandmark ${className}`} style={{ width: size, height: size }}>
+      <span className="brandmark-a" />
+      <img src="/mark-diamond.png" alt={alt} />
     </span>
   );
 }

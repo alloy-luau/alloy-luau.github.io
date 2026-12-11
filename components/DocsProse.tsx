@@ -21,8 +21,8 @@ export const intro: ReactNode = (
       exhaustive matches, complete struct construction, implemented traits, sealed structs, and data-only remotes.
     </p>
     <p>
-      The design rule is short. A feature earns its place when it removes a pattern that Roblox code writes by hand, has
-      one fixed emit, and adds no line. <code>alloy doc</code> prints any page of these docs on the terminal.
+      A feature enters the language when it removes a pattern that Roblox code writes by hand, has one fixed emit, and
+      adds no line. <code>alloy doc</code> prints any page of these docs on the terminal.
     </p>
   </div>
 );
@@ -32,17 +32,43 @@ export const prose: Record<string, ReactNode> = {
     <>
       <div className="prose">
         <p>
-          The build script compiles every crate and the VS Code extension. It then installs <code>alloy</code> and{" "}
-          <code>alloy-lsp</code> into <code>~/.alloy/bin</code>. Put that directory on your PATH.
+          Cargo installs the compiler, <code>alloy</code>, and the language server, <code>alloy-lsp</code>. Each{" "}
+          <a href="https://github.com/alloy-luau/alloy/releases">release on GitHub</a> also has a zip for each
+          platform.
+        </p>
+      </div>
+      {shell("cargo install alloy-luau alloy-luau-lsp\nalloy --version")}
+      <div className="prose">
+        <h3 className="md-head">The 0.3.0 candidate</h3>
+        <p>
+          The candidate has no <code>alloy-lsp</code>. The language server is a command of the compiler,{" "}
+          <code>alloy lsp</code>, and an editor extension starts it. <code>alloy</code> no longer installs or updates
+          itself. Cargo does that, or a tool manager: Rokit or Ember. The VS Code extension starts{" "}
+          <code>alloy lsp</code> from its version 0.4.0, and the Zed extension from 0.2.0.
         </p>
       </div>
       {shell(
-        "scripts/build.sh --release --install   # every crate, the extension, then the two binaries\nalloy --version\nalloy self update                      # later: fetch the latest release\nalloy self uninstall                   # removes them again",
+        "cargo install alloy-luau --version 0.3.0-rc.2\nrokit add alloy-luau/alloy@0.3.0-rc.2                 # Rokit, into rokit.toml\nembr tool add alloy-luau/alloy --version 0.3.0-rc.2   # Ember, into ember.toml; then `embr install`\nalloy --version",
+      )}
+      <div className="prose">
+        <p>
+          A machine that ran <code>alloy self install</code> of 0.2 holds <code>alloy</code> and{" "}
+          <code>alloy-lsp</code> in <code>~/.alloy/bin</code>. Delete those two files when you move to the candidate,
+          or the old pair stays first on PATH.
+        </p>
+        <h3 className="md-head">From source</h3>
+        <p>
+          A checkout of the repository builds the candidate. The build script compiles every crate and the VS Code
+          extension. Cargo then puts <code>alloy</code> on PATH.
+        </p>
+      </div>
+      {shell(
+        "scripts/build.sh --release          # every crate, and the extension\ncargo install --path crates/alloy    # this checkout onto PATH\nalloy --version",
       )}
       <div className="prose">
         <p>
           The extension is the <code>.vsix</code> the script writes under <code>extensions/vscode</code>. Install it from
-          the Extensions view with &ldquo;Install from VSIX&rdquo;. It finds the binaries on PATH or through the{" "}
+          the Extensions view with &ldquo;Install from VSIX&rdquo;. It finds <code>alloy</code> on PATH or through the{" "}
           <code>alloy-luau.server.path</code> setting.
         </p>
       </div>
@@ -180,12 +206,14 @@ export const prose: Record<string, ReactNode> = {
     <>
       <div className="prose">
         <p>
-          Manages the installed binaries, <code>alloy</code> and <code>alloy-lsp</code>, in{" "}
-          <code>~/.alloy/bin</code>. <code>--dir</code> picks another folder.
+          Sets up an editor for <code>alloy.toml</code>. In 0.2 it also manages the installed binaries,{" "}
+          <code>alloy</code> and <code>alloy-lsp</code>, in <code>~/.alloy/bin</code>; <code>--dir</code> picks another
+          folder. The 0.3.0 candidate removes <code>install</code>, <code>update</code> and <code>uninstall</code>,
+          because Cargo or a tool manager does that work.
         </p>
       </div>
       {shell(
-        "alloy self install             # copy the binaries to ~/.alloy/bin; what is missing comes from the release\nalloy self update              # fetch the latest release and install it\nalloy self update --version v  # fetch that release\nalloy self uninstall           # remove the binaries\nalloy self code                # write ~/.alloy/alloy.schema.json and point VS Code and Zed at it\nalloy self code --dry-run      # print those edits, write nothing\nalloy self schema              # print the JSON Schema of alloy.toml",
+        "alloy self code                # write ~/.alloy/alloy.schema.json and point VS Code and Zed at it\nalloy self code --dry-run      # print those edits, write nothing\nalloy self schema              # print the JSON Schema of alloy.toml\n\n# 0.2 alone\nalloy self install             # copy the binaries to ~/.alloy/bin; what is missing comes from the release\nalloy self update              # fetch the latest release and install it\nalloy self update --version v  # fetch that release\nalloy self uninstall           # remove the binaries",
       )}
     </>
   ),

@@ -4,11 +4,10 @@ import { notFound } from "next/navigation";
 
 import { Fragment } from "react";
 
-import Lava from "@/components/Lava";
+import Footer from "@/components/Footer";
 import Markdown from "@/components/Markdown";
-import { StatusChip } from "@/components/RfcIndex";
-import Reveal from "@/components/Reveal";
-import { areaLabel, formatDate, rfc, rfcBody, rfcPulls, rfcSource, rfcs } from "@/lib/content";
+import { RfcMeta } from "@/components/RfcIndex";
+import { rfc, rfcBody, rfcSource, rfcs } from "@/lib/content";
 import { inline } from "@/lib/inline";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -44,47 +43,30 @@ export default async function RfcPage({ params }: Props) {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-line">
-        <Lava
-          blobs={[
-            { size: 420, x: "-4%", y: "-30%", color: "var(--accent)", opacity: 0.36, depth: 0.6 },
-            { size: 300, x: "84%", y: "60%", color: "var(--alx)", opacity: 0.24, depth: 0.4, duration: 21 },
-          ]}
-        />
-        <div className="relative mx-auto max-w-[860px] px-5 pt-10 pb-10">
-          <Reveal now>
-            <p className="m-0 text-[13.5px]">
-              <Link href="/rfcs/" className="text-muted no-underline">
-                ← Every RFC
-              </Link>
-            </p>
-            <h1 className="display mt-3 mb-4 text-[30px] font-extrabold leading-[1.1] md:text-[38px]">
-              {inline(found.title).map((n, j) => (
-                <Fragment key={j}>{n}</Fragment>
-              ))}
-            </h1>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="chip">{areaLabel(found.area)}</span>
-              <time className="font-mono text-[12.5px] text-muted" dateTime={found.merged}>
-                Merged {formatDate(found.merged)}
-              </time>
-              <StatusChip status={found.status} />
-              <a href={rfcSource(found.slug)} className="ml-auto text-[13.5px]">
-                The file on GitHub →
-              </a>
-            </div>
-          </Reveal>
+      <header className="mx-auto max-w-[860px] border-b border-line px-5 pt-10 pb-8">
+        <p className="m-0 text-[13.5px]">
+          <Link href="/rfcs/" className="text-muted no-underline hover:text-ink">
+            ← Every RFC
+          </Link>
+        </p>
+        <h1 className="mt-3 mb-3 text-[30px] font-bold leading-[1.1] tracking-tight md:text-[38px]">
+          {inline(found.title).map((n, j) => (
+            <Fragment key={j}>{n}</Fragment>
+          ))}
+        </h1>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <RfcMeta rfc={found} />
+          <a href={rfcSource(found.slug)} className="text-[13.5px] sm:ml-auto">
+            The file on GitHub
+          </a>
         </div>
-      </section>
+      </header>
 
       <article className="mx-auto max-w-[860px] px-5 py-10">
         <Markdown text={rfcBody(found.markdown)} />
       </article>
 
-      <footer className="mx-auto max-w-[860px] border-t border-line px-5 py-6 text-[13px] text-muted">
-        A proposal that is still under discussion is an open pull request: <a href={rfcPulls}>see them all</a>.{" "}
-        <Link href="/rfcs/">Back to every RFC</Link>.
-      </footer>
+      <Footer />
     </>
   );
 }

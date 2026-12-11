@@ -41,6 +41,8 @@ import { mdToHtml } from "@/lib/md";
 type AlloyModule = {
   default: (input?: { module_or_path: string }) => Promise<unknown>;
   runtime: () => string;
+  // Absent from a wasm built before the runtime became a folder.
+  runtime_modules?: () => string;
   set_source: (src: string) => string;
   to_source: (offset: number) => number;
   to_check: (offset: number) => number;
@@ -598,7 +600,17 @@ export default function Playground() {
           console.warn(problem);
         }
 
-        luau.ccall("alloy_set_module", null, ["string", "string"], ["alloy", alloyRef.current?.runtime() ?? ""]);
+        // The runtime is a folder of modules, and the analyzer takes each
+        // one by its name. A wasm from before that gives one module.
+        const alloy = alloyRef.current;
+        const modules: [string, string][] = alloy?.runtime_modules
+          ? JSON.parse(alloy.runtime_modules())
+          : [["alloy", alloy?.runtime() ?? ""]];
+
+        for (const [name, text] of modules) {
+          luau.ccall("alloy_set_module", null, ["string", "string"], [name, text]);
+        }
+
         luauRef.current = luau;
         setStatus((s) => ({ ...s, analyzer: problem ? "partial" : "ready" }));
         analyze(view);
@@ -678,15 +690,15 @@ export default function Playground() {
             ))}
           </select>
         </label>
-        <div className="flex items-center gap-2">
-          <StatusPill label="compiler" state={status.compiler} />
-          <StatusPill label="analyzer" state={status.analyzer} />
+        <div className="flex items-center gap-4">
+          <Status label="compiler" state={status.compiler} />
+          <Status label="analyzer" state={status.analyzer} />
         </div>
         <div className="ml-auto flex items-center gap-2">
-          <button type="button" className="glass glass-live play-btn" onClick={share}>
+          <button type="button" className="glass play-btn" onClick={share}>
             {copied ? "Link copied" : "Share"}
           </button>
-          <button type="button" className="btn-primary play-btn play-btn-primary" onClick={run}>
+          <button type="button" className="btn-primary play-btn" onClick={run}>
             Run
           </button>
         </div>
@@ -726,7 +738,7 @@ export default function Playground() {
         <section className="play-pane">
           <header className="play-pane-head">
             <button type="button" className={`play-tab ${tab === "luau" ? "on" : ""}`} onClick={() => setTab("luau")}>
-              Emitted Luau
+              Luau
             </button>
             <button type="button" className={`play-tab ${tab === "output" ? "on" : ""}`} onClick={() => setTab("output")}>
               Output
@@ -734,7 +746,7 @@ export default function Playground() {
           </header>
           <div ref={outRef} className="play-editor" hidden={tab !== "luau"} />
           <pre className="play-output" hidden={tab !== "output"}>
-            {output || "Press Run to execute the emitted Luau. `print` lands here; the Roblox API is not in the browser."}
+            {output || "Run executes the emitted Luau and prints its output here. The browser has no Roblox API."}
           </pre>
         </section>
       </div>
@@ -742,12 +754,11 @@ export default function Playground() {
   );
 }
 
-function StatusPill({ label, state }: { label: string; state: string }) {
+function Status({ label, state }: { label: string; state: string }) {
   return (
-    <span className={`glass play-status play-status-${state}`}>
+    <span className={`play-status play-status-${state}`}>
       <span className="play-status-dot" />
-      <span className="text-muted">{label}</span>
-      <span>{state}</span>
+      {label} {state}
     </span>
   );
 }

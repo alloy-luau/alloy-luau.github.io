@@ -1,8 +1,8 @@
 # Alloy
 
-> Alloy is a strict superset of Luau that compiles to plain Luau, line for line. Every Luau file is already an Alloy file. Alloy adds structs, enums, traits, pattern matching, safe access operators, async and await, typed remotes for Roblox, macros, attributes, and a strict checker, and emits fixed Luau on the same lines, so stack traces and diffs still point at the source.
+> Alloy is a strict superset of Luau that compiles to Luau. Every Luau file is already an Alloy file. Alloy adds structs, enums, traits, pattern matching, safe access operators, async and await, typed remotes for Roblox, macros, attributes, and a strict checker, and emits fixed Luau on the same lines, so stack traces and diffs still point at the source.
 
-The compiler is `alloy` (Rust); the language server is `alloy-lsp`, a proxy over luau-lsp; the editor extension is for VS Code. Files are `.aly`, `.alx` for markup, and `.d.aly` for declarations. The project file is `alloy.toml`.
+The compiler is `alloy` (Rust); the language server is `alloy-lsp`, a proxy over luau-lsp, and from 0.3.0 it is the command `alloy lsp`; the editor extensions are for VS Code, Neovim and Zed. Files are `.aly`, `.alx` for markup, and `.d.aly` for declarations. The project file is `alloy.toml`.
 
 ## Pages
 
@@ -16,7 +16,7 @@ The compiler is `alloy` (Rust); the language server is `alloy-lsp`, a proxy over
 ## Repositories
 
 - [alloy](https://github.com/alloy-luau/alloy): the compiler, the language server, the standard library.
-- [extensions](https://github.com/alloy-luau/extensions): the VS Code extension.
+- [extensions](https://github.com/alloy-luau/extensions): the extensions for VS Code, Neovim and Zed.
 - [examples](https://github.com/alloy-luau/examples): one file per feature.
 - [alloy-luau.github.io](https://github.com/alloy-luau/alloy-luau.github.io): this site.
 
@@ -29,5 +29,5 @@ The compiler is `alloy` (Rust); the language server is `alloy-lsp`, a proxy over
 - `alloy doc style` is the style guide: how to write Alloy that reads as Alloy.
 - `alloy mcp` serves these docs to a coding agent over MCP (stdio).
 - `alloy migrate` rewrites alloy.toml as .config.aly.
-- `alloy self` installs, updates, or removes the binaries.
+- `alloy self code` points an editor at the schema of alloy.toml. In 0.2 `alloy self` also installs, updates, or removes the binaries.
 - Packages come from Ember (https://emberpm.dev): `language = "alloy"` in ember.toml, then `embr add`.

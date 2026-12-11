@@ -10,10 +10,11 @@
   --muted: #8c84a8;
   --line: #2f2848;
   --accent: #9b7ef0;
+  /* The purple of the mark. White text on it has a contrast of 4.9:1. */
+  --brand: #7a58e0;
   --accent-ink: #b9a3f7;
   --accent-soft: #2b2148;
   --alx: #5cc6ee;
-  --alx-soft: #12323f;
   --warm: #ffd08a;
   --code-bg: #0e0b19;
   --code-ink: #e9e4f7;
@@ -23,7 +24,6 @@
   --code-num: #ffd08a;
   --code-emit: #1a1529;
   --code-emit-ink: #d7d0ea;
-  --shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.7);
   color-scheme: dark;
 }
 
@@ -38,13 +38,9 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
-  --color-alx: var(--alx);
-  --color-alx-soft: var(--alx-soft);
-  --color-warm: var(--warm);
   --color-code-bg: var(--code-bg);
   --color-code-ink: var(--code-ink);
   --color-code-emit: var(--code-emit);
-  --font-display: var(--font-syne), sans-serif;
   --font-body: var(--font-plex), "Segoe UI", system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
@@ -106,16 +102,8 @@ input:focus-visible {
   color: var(--ink);
 }
 
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent-ink);
-}
-
+/* A heading: the body face, set tight. */
 .display {
-  font-family: var(--font-display);
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
@@ -228,8 +216,8 @@ h3 code {
 
 /* A heading inside rendered Markdown: an RFC carries several. */
 .prose .md-head {
-  font-family: var(--font-display);
   font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--ink);
   margin: 26px 0 10px;
   line-height: 1.2;
@@ -290,10 +278,7 @@ h3 code {
   align-items: center;
   gap: 8px;
   padding: 0 2px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 12.5px;
   color: var(--muted);
 }
 
@@ -307,8 +292,6 @@ h3 code {
   color: var(--ink);
   font-family: var(--font-mono);
   font-size: 12.5px;
-  letter-spacing: 0;
-  text-transform: none;
 }
 
 .toc a {
@@ -327,8 +310,9 @@ h3 code {
 }
 
 .toc a.on {
-  background: var(--accent);
-  color: #fff;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 500;
 }
 
 .toc a small {
@@ -342,11 +326,9 @@ h3 code {
 .toc .chapter {
   margin-top: 14px;
   padding: 0 10px 4px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .toc .sub a {
@@ -385,7 +367,7 @@ h3 code {
 }
 
 .toc details > summary:hover {
-  color: var(--ink-2);
+  color: var(--accent-ink);
 }
 
 summary:focus-visible {
@@ -418,11 +400,9 @@ summary:focus-visible {
 
 .onpage .chapter {
   padding: 0 12px 6px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .onpage a {
@@ -480,14 +460,23 @@ summary:focus-visible {
   color: var(--ink);
 }
 
-.lede {
-  max-width: 62ch;
-  margin: 0 0 14px;
-  font-size: 17px;
-  color: var(--ink-2);
+/* In the components layer, so a margin utility on a lede still wins. */
+@layer components {
+  .lede {
+    max-width: 62ch;
+    margin: 0 0 14px;
+    font-size: 17px;
+    color: var(--ink-2);
+  }
 }
 
 .lede code,
+.card-copy code {
+  white-space: nowrap;
+}
+
+.lede code,
+.card-copy code,
 .doc-card code,
 .callout code {
   font-family: var(--font-mono);
@@ -550,6 +539,7 @@ summary:focus-visible {
   flex-direction: column;
   gap: 2px;
   padding: 14px 16px;
+  border-radius: 12px;
   color: var(--ink);
   text-decoration: none;
 }
@@ -661,68 +651,39 @@ html:has(.docs-bar) {
   color: var(--accent-ink);
 }
 
-.chip {
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  padding: 5px 10px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--panel);
-  color: var(--ink-2);
-}
-
-/* The area filters on the RFC index. A pressed button reads as the
-   chosen area, and the rest read as the other choices. */
+/* The area filters on the RFC index: a row of text buttons. The
+   pressed one is the chosen area. */
 .rfc-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 4px 20px;
   border: 0;
   margin: 0;
   padding: 0;
   min-inline-size: 0;
 }
 
-.chip.pick {
-  cursor: pointer;
-  font-family: var(--font-body);
-  font-size: 13px;
-  padding: 6px 14px;
-}
-
-.chip.pick small {
-  margin-left: 5px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  opacity: 0.65;
-}
-
-.chip.pick[aria-pressed="true"] {
-  background: rgba(155, 126, 240, 0.55);
-  border-color: rgba(214, 200, 255, 0.35);
-  color: #fff;
-}
-
-/* An RFC whose feature already ships. */
-.chip.shipped,
-.chip.accepted,
-.chip.later {
-  font-size: 11.5px;
-  padding: 3px 9px;
-}
-
-.chip.shipped {
-  border-color: rgba(92, 198, 238, 0.45);
-  color: var(--alx);
-}
-
-.chip.accepted {
-  border-color: rgba(255, 255, 255, 0.22);
+.rfc-filters button {
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  font-size: 14px;
   color: var(--ink-2);
+  cursor: pointer;
 }
 
-.chip.later {
-  border-style: dashed;
+.rfc-filters button:hover {
+  color: var(--ink);
+}
+
+.rfc-filters button[aria-pressed="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.rfc-filters small {
+  margin-left: 3px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -745,27 +706,24 @@ html:has(.docs-bar) {
 .member-index {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 4px 16px;
   margin: 4px 0 18px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
 }
 
 .member-index a {
-  padding: 3px 10px;
-  font-size: 12px;
   text-decoration: none;
-  color: var(--ink-2);
 }
 
 .member-index a:hover {
-  color: var(--ink);
+  text-decoration: underline;
 }
 
 .member-kind {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
   margin: 22px 0 10px;
 }
 
@@ -819,8 +777,7 @@ kbd {
   background: var(--panel);
 }
 
-/* Depth below the hero: tilted cards, a light that follows the pointer,
-   gradient borders, and soft orbs behind the sections. */
+/* A card that tilts toward the pointer, with a light that follows it. */
 .tilt {
   position: relative;
   transform-style: preserve-3d;
@@ -849,82 +806,8 @@ kbd {
   opacity: 1;
 }
 
-.card {
-  position: relative;
-  isolation: isolate;
-  border-radius: 14px;
-  background: linear-gradient(180deg, rgba(30, 24, 51, 0.92), rgba(23, 18, 41, 0.92));
-  border: 1px solid var(--line);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.03) inset,
-    var(--shadow);
-  transition: border-color 0.3s, box-shadow 0.3s;
-}
-
-/* The ring sits inside the box, on the card's own border, above the
-   background: a ring outside the box would be clipped by the card's
-   overflow, and one below the background would never show. */
-.card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, var(--accent), var(--alx) 60%, var(--warm));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.35s;
-  pointer-events: none;
-}
-
-.card:hover::before,
-.tilt:hover .card::before {
-  opacity: 0.9;
-}
-
-.card:hover {
-  box-shadow:
-    0 0 0 1px rgba(155, 126, 240, 0.25),
-    0 30px 60px -30px rgba(155, 126, 240, 0.45);
-}
-
-.orb {
-  position: absolute;
-  border-radius: 999px;
-  filter: blur(70px);
-  opacity: 0.55;
-  pointer-events: none;
-}
-
-.dots {
-  background-image: radial-gradient(rgba(189, 180, 216, 0.12) 1px, transparent 1px);
-  background-size: 22px 22px;
-  mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent);
-}
-
-.nav-link {
-  transition: color 0.2s;
-}
-
-/* The pill's place and width come from framer-motion, which writes
-   `transform` and `width` on every frame. A CSS transition on either one
-   would fight the spring, so only the colour transitions here. */
-.nav-pill {
-  background: linear-gradient(135deg, rgba(155, 126, 240, 0.35), rgba(92, 198, 238, 0.25));
-  box-shadow:
-    0 0 0 1px rgba(155, 126, 240, 0.35),
-    0 6px 18px -8px rgba(155, 126, 240, 0.8);
-  transition:
-    background 0.3s,
-    box-shadow 0.3s;
-}
-
-/* Under the `sm` breakpoint the four links live in a panel that the
-   hamburger opens. */
+/* Under the `sm` breakpoint the page links live in a panel that the
+   menu button opens. */
 .nav-menu {
   position: absolute;
   top: 100%;
@@ -942,8 +825,6 @@ kbd {
   box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.9);
 }
 
-/* The links sit inside a wrapper each, so the menu can bring them in one
-   after another. A block fills the wrapper the way a flex child did. */
 .nav-menu a {
   display: block;
   padding: 10px 12px;
@@ -954,31 +835,18 @@ kbd {
 }
 
 .nav-menu a.on {
-  background: rgba(155, 126, 240, 0.55);
-  color: #fff;
-}
-
-.nav-burger {
+  background: var(--accent-soft);
   color: var(--ink);
 }
 
 .btn-primary {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(135deg, var(--accent), #7f5fe6);
+  background: var(--brand);
+  color: #fff;
+  transition: background 0.15s;
 }
 
-.btn-primary::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.25) 50%, transparent 70%);
-  transform: translateX(-120%);
-  transition: transform 0.7s;
-}
-
-.btn-primary:hover::after {
-  transform: translateX(120%);
+.btn-primary:hover {
+  background: #6a46d8;
 }
 
 /* The book's search box. */
@@ -1104,145 +972,13 @@ pre.code.emit .f {
   color: #8fbcf4;
 }
 
-/* A coin flip drawn in 2D, since 3D transforms on an SVG shape are
-   not held by every browser: the diamond narrows, flips, and widens. */
-@keyframes diamond-spin {
-  0% {
-    transform: scaleX(1);
-  }
-  50% {
-    transform: scaleX(-1);
-  }
-  100% {
-    transform: scaleX(1);
-  }
-}
-
-.caret {
-  display: inline-block;
-  width: 0.07em;
-  height: 0.9em;
-  margin-left: 0.06em;
-  vertical-align: -0.08em;
-  background: var(--accent);
-  animation: caret-blink 0.9s steps(2) infinite;
-}
-
-@keyframes caret-blink {
-  to {
-    opacity: 0;
-  }
-}
-
-/* Lava behind a section. */
-.lava {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.lava-blob-seat {
-  position: absolute;
-  transform: translate(-50%, -50%);
-}
-
-.lava-blob {
-  width: 100%;
-  height: 100%;
-  border-radius: 999px;
-  /* A soft disc as a gradient, not a blurred solid: a blur on a moving
-     element costs a repaint or a GPU pass every frame; a gradient is
-     painted once and only moves. The color comes in through a mask so
-     the falloff stays the same for every blob. */
-  background: var(--blob, var(--accent));
-  -webkit-mask: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.55) 35%, transparent 68%);
-  mask: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.55) 35%, transparent 68%);
-  will-change: transform;
-  animation-name: none;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-}
-
-.lava-drift-1 {
-  animation-name: lava-1;
-}
-
-.lava-drift-2 {
-  animation-name: lava-2;
-}
-
-.lava-drift-3 {
-  animation-name: lava-3;
-}
-
-/* Transform only: a shape or blur change would repaint the blurred
-   blob every frame; a transform moves it on the compositor. */
-@keyframes lava-1 {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  33% {
-    transform: translate(40px, -60px) scale(1.12, 0.92);
-  }
-  66% {
-    transform: translate(-30px, 30px) scale(0.94, 1.08);
-  }
-}
-
-@keyframes lava-2 {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(-60px, 50px) scale(1.15, 0.9);
-  }
-}
-
-@keyframes lava-3 {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(0.95);
-  }
-  40% {
-    transform: translate(30px, 70px) scale(1.1);
-  }
-  70% {
-    transform: translate(-50px, -20px) scale(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lava-blob,
-  .caret {
-    animation: none;
-  }
-}
-
-.icon-seat {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  flex: none;
-  border-radius: 10px;
-  color: var(--accent-ink);
-  background: linear-gradient(135deg, rgba(155, 126, 240, 0.22), rgba(92, 198, 238, 0.12));
-  border: 1px solid rgba(155, 126, 240, 0.35);
-  box-shadow: 0 6px 16px -10px rgba(155, 126, 240, 0.9);
-}
-
 /* Liquid Glass, the regular variant on a dark interface, after Apple's
    own description and renders: a slab that blurs and lowers the
    luminosity of what is behind it, lenses light at its rim and stays
    flat in the middle, carries one thin light edge with a brighter top
-   where the environment light lands, casts a soft shadow, and flexes
-   and brightens under the pointer. No color fringe: the material bends
-   light, it does not split it. In the components layer, so a utility
-   such as `absolute` still wins. */
+   where the environment light lands, and casts a soft shadow. A link or
+   a button of glass brightens under the pointer. In the components
+   layer, so a utility such as `absolute` still wins. */
 @layer components {
   .glass {
     position: relative;
@@ -1261,10 +997,8 @@ pre.code.emit .f {
       0 10px 26px -12px rgba(0, 0, 0, 0.7),
       0 1px 2px rgba(0, 0, 0, 0.3);
     transition:
-      transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1),
-      box-shadow 0.35s,
-      background 0.35s,
-      border-color 0.35s;
+      background 0.2s,
+      border-color 0.2s;
   }
 
   /* The environment light: a soft highlight that sits along the top
@@ -1284,81 +1018,16 @@ pre.code.emit .f {
     z-index: -1;
   }
 
-  /* Under the pointer the glass "flexes and energizes with light": it
-     brightens from within and grows a little. */
-  .glass-live::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    background: radial-gradient(120% 100% at 50% 0%, rgba(255, 255, 255, 0.14), transparent 60%);
-    opacity: 0;
-    transition: opacity 0.35s;
-    z-index: -1;
-  }
-
-  .glass:hover,
-  a:hover > .glass {
+  a.glass:hover,
+  button.glass:hover {
     background: rgba(236, 231, 250, 0.12);
     border-color: rgba(255, 255, 255, 0.24);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.3),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.08),
-      inset 0 0 18px -6px rgba(255, 255, 255, 0.28),
-      0 14px 30px -12px rgba(0, 0, 0, 0.75),
-      0 1px 2px rgba(0, 0, 0, 0.3);
-  }
-
-  .glass-live:hover::after,
-  a:hover > .glass-live::after {
-    opacity: 1;
-  }
-
-  .chip.glass:hover,
-  a.glass:hover {
-    transform: scale(1.05, 1.03);
-  }
-
-  .chip.glass {
-    color: var(--ink);
-  }
-
-  /* A tinted element: Apple maps a tint to a range of tones by the
-     brightness underneath; on this dark ground the accent sits at
-     mid strength inside the glass. */
-  .nav-pill.glass {
-    background: rgba(155, 126, 240, 0.62);
-    border-color: rgba(214, 200, 255, 0.24);
-    -webkit-backdrop-filter: url(#liquid-lens-soft);
-    backdrop-filter: url(#liquid-lens-soft);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.24),
-      inset 0 0 10px -6px rgba(255, 255, 255, 0.16),
-      0 8px 20px -12px rgba(0, 0, 0, 0.7);
-    transition:
-      background 0.3s,
-      box-shadow 0.3s;
-  }
-
-  nav:hover > .nav-pill.glass {
-    background: rgba(155, 126, 240, 0.72);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.3),
-      inset 0 0 14px -6px rgba(255, 255, 255, 0.22),
-      0 10px 22px -12px rgba(0, 0, 0, 0.75);
   }
 
   .search.glass {
-    border-radius: 999px;
+    border-radius: 10px;
     -webkit-backdrop-filter: url(#liquid-lens-soft) saturate(140%) brightness(0.92);
     backdrop-filter: url(#liquid-lens-soft) saturate(140%) brightness(0.92);
-  }
-
-  .search.glass input {
-    background: transparent;
-    border: 0;
-    padding-left: 32px;
   }
 
   .search.glass svg {
@@ -1372,120 +1041,62 @@ pre.code.emit .f {
       0 0 0 3px rgba(155, 126, 240, 0.22);
   }
 
-  .toc a.on {
-    background: rgba(155, 126, 240, 0.55);
-    color: #fff;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.28),
-      0 6px 14px -10px rgba(0, 0, 0, 0.8);
-  }
-
-  .icon-seat {
-    -webkit-backdrop-filter: url(#liquid-lens-soft) saturate(140%) brightness(0.92);
-    backdrop-filter: url(#liquid-lens-soft) saturate(140%) brightness(0.92);
-    background: rgba(236, 231, 250, 0.075);
-    border-color: rgba(255, 255, 255, 0.16);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.22),
-      inset 0 0 12px -6px rgba(255, 255, 255, 0.18),
-      0 8px 18px -10px rgba(0, 0, 0, 0.7);
-  }
-
   /* A browser that cannot bend the backdrop still blurs and dims it.
      Firefox parses the reference but renders nothing for it, so it
      takes the blur too. */
   @supports not (backdrop-filter: url(#liquid-lens)) {
-    .glass,
-    .search.glass,
-    .icon-seat,
-    .nav-pill.glass {
+    .glass {
       -webkit-backdrop-filter: blur(10px) saturate(130%);
       backdrop-filter: blur(10px) saturate(130%);
     }
   }
 
   @supports (-moz-appearance: none) {
-    .glass,
-    .search.glass,
-    .icon-seat,
-    .nav-pill.glass {
+    .glass {
       backdrop-filter: blur(10px) saturate(130%);
     }
   }
 }
 
-/* The brand: the icon's A as the A of the word, in ink through a mask,
-   and the icon's own diamond under it. Only the diamond flips. */
-.brand {
-  display: inline-flex;
-  align-items: center;
-  line-height: 1;
-}
+/* The mark: the A of mark-a.png in white, through a mask, and the
+   diamond of mark-diamond.png over it. The two files share one canvas.
+   In the components layer, so `hidden` on the mark still wins. */
+@layer components {
+  .brandmark {
+    position: relative;
+    display: inline-block;
+    flex: none;
+  }
 
-.brandmark {
-  position: relative;
-  display: inline-block;
-  width: 26px;
-  aspect-ratio: 1024 / 1024;
-  margin-right: 1px;
-  margin-top: -3px;
-}
+  .brandmark-a {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    -webkit-mask: url("/mark-a.png") center / contain no-repeat;
+    mask: url("/mark-a.png") center / contain no-repeat;
+  }
 
-.brand-a {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(160deg, #fbf9ff 0%, #e4dcf7 55%, #beb1e0 100%);
-  -webkit-mask: url("/mark-a.png") center / contain no-repeat;
-  mask: url("/mark-a.png") center / contain no-repeat;
-}
-
-.brand-diamond {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  transform-origin: 50.0% 73.7%;
-  filter: drop-shadow(0 2px 6px rgba(155, 126, 240, 0.5));
-}
-
-.brand:hover .brand-diamond {
-  animation: diamond-spin 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-.brand-rest {
-  margin-left: -1px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .brand:hover .brand-diamond,
-  .glass-live::after {
-    animation: none;
-    transition: none;
+  .brandmark img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
   }
 }
 
-/* The still glow under the hero's canvas: violet on the left, a deeper
-   purple on the right, over the ground. */
+/* The still glow behind the hero: violet on the left, a deeper purple
+   on the right, over the ground. */
 .hero-ground {
   background:
-    radial-gradient(55% 60% at 20% 30%, rgba(155, 126, 240, 0.28), transparent 70%),
-    radial-gradient(50% 55% at 85% 75%, rgba(122, 88, 224, 0.26), transparent 70%),
-    #130f22;
+    radial-gradient(55% 60% at 20% 30%, rgba(155, 126, 240, 0.2), transparent 70%),
+    radial-gradient(50% 55% at 85% 75%, rgba(122, 88, 224, 0.18), transparent 70%),
+    var(--ground);
 }
 
-/* "plain Luau": a gradient from lilac to a deep violet around the accent. */
-.gradient-text {
-  background: linear-gradient(120deg, #d3c4ff 0%, var(--accent) 45%, #6a46d8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Scrollbars: thin, rounded, in the accent. */
+/* Scrollbars: thin and plain. */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(155, 126, 240, 0.55) transparent;
+  scrollbar-color: #453c66 transparent;
 }
 
 ::-webkit-scrollbar {
@@ -1500,12 +1111,11 @@ pre.code.emit .f {
 ::-webkit-scrollbar-thumb {
   border-radius: 999px;
   border: 3px solid var(--ground);
-  background: linear-gradient(180deg, #c9b5ff, var(--accent) 60%, #6a46d8);
-  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.35);
+  background: #453c66;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #ded3ff, #b39cf6 60%, #7a58e0);
+  background: #5a4f82;
 }
 
 ::-webkit-scrollbar-corner {
@@ -1520,48 +1130,12 @@ pre.code::-webkit-scrollbar-thumb {
   border-color: var(--code-bg);
 }
 
-
-.brandmark-a {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.brandmark-once .brand-diamond {
-  animation: diamond-spin 1.6s cubic-bezier(0.4, 0, 0.2, 1) 0.4s 1 both;
-}
-
-.brandmark-hover:hover .brand-diamond {
-  animation: diamond-spin 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .brandmark-once .brand-diamond,
-  .brandmark-hover:hover .brand-diamond {
-    animation: none;
-  }
-}
-
-/* Outside the layers, so these win over the plain `.chip` and
-   `.icon-seat` rules above: a glass surface is not a solid panel. */
-.chip.glass,
-.icon-seat {
-  background: rgba(236, 231, 250, 0.06);
-  border-color: rgba(255, 255, 255, 0.18);
-}
-
-.chip.glass:hover {
-  background: rgba(236, 231, 250, 0.11);
-}
-
-/* Outside the layers: the book's search input is a bare field inside
-   the pill-shaped glass, not a panel of its own. */
+/* Outside the layers: the docs search input is a bare field inside the
+   glass, not a panel of its own. */
 .search.glass input {
   background: transparent;
   border: 0;
-  border-radius: 999px;
+  padding-left: 32px;
   box-shadow: none;
 }
 
@@ -1578,7 +1152,9 @@ pre.code::-webkit-scrollbar-thumb {
   flex-direction: column;
   height: calc(100vh - 56px);
   min-height: 560px;
-  padding: 12px 16px 16px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 12px 20px 16px;
   gap: 10px;
 }
 
@@ -1593,13 +1169,14 @@ pre.code::-webkit-scrollbar-thumb {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border-radius: 999px;
+  border-radius: 8px;
   padding: 6px 12px;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 13px;
+  max-width: 100%;
 }
 
 .play-select select {
+  min-width: 0;
   background: transparent;
   color: var(--ink);
   border: none;
@@ -1608,39 +1185,31 @@ pre.code::-webkit-scrollbar-thumb {
   cursor: pointer;
 }
 
+.play-select:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .play-select select option {
   background: var(--panel);
   color: var(--ink);
 }
 
 .play-btn {
-  border-radius: 999px;
+  border-radius: 8px;
   padding: 7px 16px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
   cursor: pointer;
-  transition: transform 0.15s;
 }
 
-.play-btn:hover {
-  transform: translateY(-1px);
-}
-
-.play-btn-primary {
-  color: white;
-  box-shadow: var(--shadow);
-}
-
+/* The state of the compiler and of the analyzer: a dot and two words. */
 .play-status {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border-radius: 999px;
-  padding: 5px 10px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--ink-2);
+  font-size: 12.5px;
+  color: var(--muted);
 }
 
 .play-status-dot {
@@ -1652,22 +1221,15 @@ pre.code::-webkit-scrollbar-thumb {
 
 .play-status-ready .play-status-dot {
   background: #7fe0a8;
-  box-shadow: 0 0 8px #7fe0a8;
 }
 
 .play-status-loading .play-status-dot {
   background: var(--warm);
-  animation: play-pulse 1.2s ease-in-out infinite;
 }
 
 .play-status-failed .play-status-dot,
 .play-status-partial .play-status-dot {
   background: #ff7b8a;
-}
-
-@keyframes play-pulse {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 1; }
 }
 
 .play-panes {
@@ -1689,10 +1251,9 @@ pre.code::-webkit-scrollbar-thumb {
   flex-direction: column;
   min-height: 0;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
   overflow: hidden;
   background: var(--code-bg);
-  box-shadow: var(--shadow);
 }
 
 .play-pane-head {
@@ -1705,10 +1266,9 @@ pre.code::-webkit-scrollbar-thumb {
 }
 
 .play-tab {
-  border-radius: 999px;
-  padding: 4px 12px;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12.5px;
   color: var(--muted);
   cursor: pointer;
 }
@@ -1876,7 +1436,7 @@ pre.code::-webkit-scrollbar-thumb {
 
 .cm-doc {
   padding: 10px 12px;
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 13px;
   line-height: 1.5;
   color: var(--ink-2);
@@ -1943,7 +1503,7 @@ pre.code::-webkit-scrollbar-thumb {
   padding: 5px 10px;
   border-left: none;
   border-radius: 8px;
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 13px;
 }
 
