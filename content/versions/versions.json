@@ -1,9 +1,15 @@
 [
   {
-    "version": "0.2.0-rc.6",
-    "date": "2026-11-22",
+    "version": "0.3.0-rc",
+    "date": "2026-12-11",
     "prerelease": true,
-    "docs": "0.2.0-rc.6"
+    "docs": "0.3.0-rc"
+  },
+  {
+    "version": "0.2.1",
+    "date": "2026-12-10",
+    "prerelease": false,
+    "docs": "0.2.1"
   },
   {
     "version": "0.1.10",

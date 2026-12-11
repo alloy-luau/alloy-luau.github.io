@@ -170,10 +170,10 @@ export default function Home() {
           />
           <p className="lede mt-5 mb-0 text-[15px]">
             Each <a href="https://github.com/alloy-luau/alloy/releases">release on GitHub</a> has a zip for each
-            platform with both binaries. <code>alloy self update</code> installs the latest release into{" "}
-            <code>~/.alloy/bin</code>. The <a href="https://github.com/alloy-luau/extensions">VS Code extension</a>{" "}
-            starts <code>alloy-lsp</code> from PATH. <Link href={docHref("install")}>The install page</Link> has the
-            build from source.
+            platform. The <a href="https://github.com/alloy-luau/extensions">editor extensions</a> start the
+            language server from PATH. In the 0.3.0 candidate the server is a command of the compiler,{" "}
+            <code>alloy lsp</code>, and Rokit installs it with <code>rokit add alloy-luau/alloy@0.3.0-rc</code>.{" "}
+            <Link href={docHref("install")}>The install page</Link> has the candidate and the build from source.
           </p>
         </div>
         <div>
