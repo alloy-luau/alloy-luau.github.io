@@ -11,6 +11,98 @@
     "hash": "66d388c826c9c63f",
     "date": "2026-09-26"
   },
+  "entry:Net": {
+    "hash": "78095cfdf224e664",
+    "date": "2026-12-10"
+  },
+  "entry:NetClient": {
+    "hash": "2a06b6b7dd26c09b",
+    "date": "2026-12-10"
+  },
+  "entry:NetRequest": {
+    "hash": "fbf98bda221e3e34",
+    "date": "2026-12-10"
+  },
+  "entry:NetResponse": {
+    "hash": "5726139d634de3c3",
+    "date": "2026-12-10"
+  },
+  "entry:NetError": {
+    "hash": "2f2afc21da0452a6",
+    "date": "2026-12-10"
+  },
+  "entry:Width": {
+    "hash": "4d82af58d167d439",
+    "date": "2026-12-10"
+  },
+  "entry:topic:width-types": {
+    "hash": "e6f06fcf5254892c",
+    "date": "2026-12-10"
+  },
+  "entry:topic:inline-data": {
+    "hash": "df19a718d1401f0b",
+    "date": "2026-12-10"
+  },
+  "entry:or=": {
+    "hash": "73a55c6128de3288",
+    "date": "2026-12-10"
+  },
+  "entry:and=": {
+    "hash": "bb78d68aed25d48c",
+    "date": "2026-12-10"
+  },
+  "entry::=": {
+    "hash": "6e819cebeac0091b",
+    "date": "2026-12-10"
+  },
+  "entry:topic:generators": {
+    "hash": "72b8fd54017ab0e5",
+    "date": "2026-12-10"
+  },
+  "entry:yield": {
+    "hash": "e86217e7e7b153ce",
+    "date": "2026-12-10"
+  },
+  "entry:defer": {
+    "hash": "7289e782cad911bc",
+    "date": "2026-12-10"
+  },
+  "entry:using": {
+    "hash": "099ce8404d855a38",
+    "date": "2026-12-10"
+  },
+  "entry:topic:bail": {
+    "hash": "b649c9fc1ced31c5",
+    "date": "2026-12-10"
+  },
+  "entry:topic:range-pattern": {
+    "hash": "a513b5f934cfb934",
+    "date": "2026-12-10"
+  },
+  "entry:topic:newtype": {
+    "hash": "852888f5316d5bb6",
+    "date": "2026-12-10"
+  },
+  "entry:topic:lambda": {
+    "hash": "6c44ef6cc4ec811b",
+    "date": "2026-12-10"
+  },
+  "entry:topic:table-methods": {
+    "hash": "ea0d7106ad34fc53",
+    "date": "2026-12-10"
+  },
+  "entry:topic:comprehension": {
+    "hash": "a80cc748ce2b3447",
+    "date": "2026-12-10"
+  },
+  "entry:topic:chained-comparison": {
+    "hash": "e9db1f9f85b7ebce",
+    "date": "2026-12-10"
+  },
+  "entry:topic:string-methods": {
+    "hash": "498731b6861b3c3c",
+    "date": "2026-12-10"
+  },
   "entry:~": {
     "hash": "0aeb3e16fea7d829",
     "date": "2026-09-24"
@@ -18,6 +110,10 @@
   "entry:??": {
     "hash": "a913a264b725a691",
     "date": "2026-09-26"
+  },
+  "entry:|>": {
+    "hash": "cc91fdb407170a8f",
+    "date": "2026-12-10"
   },
   "entry:?.": {
     "hash": "19e6e73f8731c2fe",
@@ -64,8 +160,8 @@
     "date": "2026-09-26"
   },
   "entry:is": {
-    "hash": "7a7e1a0d6abf9903",
-    "date": "2026-09-26"
+    "hash": "ffb30c78c5231164",
+    "date": "2026-12-10"
   },
   "entry:in": {
     "hash": "32be279dab33d46f",
@@ -112,8 +208,8 @@
     "date": "2026-09-26"
   },
   "entry:type": {
-    "hash": "2b25e5b53426b435",
-    "date": "2026-09-26"
+    "hash": "1c141a66ed5e2491",
+    "date": "2026-12-10"
   },
   "entry:enum": {
     "hash": "e93464922433a301",
@@ -224,8 +320,8 @@
     "date": "2026-09-07"
   },
   "entry:remote": {
-    "hash": "dcdaa5d8226ce2da",
-    "date": "2026-10-23"
+    "hash": "6214c98da4c1ffb1",
+    "date": "2026-12-10"
   },
   "entry:parallel": {
     "hash": "b6f6a372abdd5b71",
@@ -290,6 +386,10 @@
   "entry:$expect": {
     "hash": "7a032270db0f43d4",
     "date": "2026-09-26"
+  },
+  "entry:$each": {
+    "hash": "e75a5d0d9505c296",
+    "date": "2026-12-10"
   },
   "entry:$nameof": {
     "hash": "58618e34872d33c0",
@@ -386,6 +486,10 @@
   "entry:@deprecated": {
     "hash": "1668d06ec8e3fce7",
     "date": "2026-09-26"
+  },
+  "entry:@must_use": {
+    "hash": "7ad832f69be26fde",
+    "date": "2026-12-10"
   },
   "entry:@inline": {
     "hash": "dce06d101f70a799",
@@ -531,9 +635,13 @@
     "hash": "3c823993387e3174",
     "date": "2026-10-01"
   },
+  "entry:None": {
+    "hash": "fa4bfc755456cd42",
+    "date": "2026-12-10"
+  },
   "entry:Signal": {
-    "hash": "cbd79d09f2cb7516",
-    "date": "2026-10-01"
+    "hash": "4579a29a99b40bd9",
+    "date": "2026-12-10"
   },
   "entry:Traits": {
     "hash": "3fdcefec5d895814",
@@ -568,8 +676,8 @@
     "date": "2026-09-26"
   },
   "entry:topic:exhaustive": {
-    "hash": "fe671330b67e2a20",
-    "date": "2026-09-24"
+    "hash": "c0e0432295f3061f",
+    "date": "2026-12-10"
   },
   "entry:topic:wire": {
     "hash": "55751a10a768c514",
@@ -596,24 +704,24 @@
     "date": "2026-09-07"
   },
   "entry:topic:build": {
-    "hash": "19ff783e3b1e3a8f",
-    "date": "2026-09-25"
+    "hash": "adff1ef4384a3eb4",
+    "date": "2026-12-10"
   },
   "entry:topic:config": {
     "hash": "4ea11556b557d8a9",
     "date": "2026-09-26"
   },
   "entry:topic:std": {
-    "hash": "3ecf12f7f0343194",
-    "date": "2026-09-24"
+    "hash": "de52ed58b7985031",
+    "date": "2026-12-10"
   },
   "entry:topic:structs-or-tables": {
     "hash": "134c8f1966a9337c",
     "date": "2026-09-26"
   },
   "entry:topic:style": {
-    "hash": "74515456c9f2a716",
-    "date": "2026-10-23"
+    "hash": "62ad87f7c31397c2",
+    "date": "2026-12-10"
   },
   "entry:topic:init": {
     "hash": "241868251865d897",
@@ -668,8 +776,8 @@
     "date": "2026-11-16"
   },
   "entry:topic:mount": {
-    "hash": "961c54aa4294fae4",
-    "date": "2026-10-23"
+    "hash": "79eca9529993dbf7",
+    "date": "2026-12-10"
   },
   "entry:topic:data": {
     "hash": "650c98489b397852",
@@ -751,6 +859,10 @@
     "hash": "c4656dac171f68db",
     "date": "2026-09-26"
   },
+  "entry:unused_must_use": {
+    "hash": "40db243be12fce0d",
+    "date": "2026-12-10"
+  },
   "entry:deprecated_namespace": {
     "hash": "d0ab0a73f5898677",
     "date": "2026-09-14"
@@ -804,8 +916,8 @@
     "date": "2026-09-14"
   },
   "entry:manual_type_test": {
-    "hash": "c9ede6f99194d6dc",
-    "date": "2026-09-14"
+    "hash": "fac14786ff544ed6",
+    "date": "2026-12-10"
   },
   "entry:array_long_string": {
     "hash": "8d16cd25414b55ad",
@@ -1028,8 +1140,8 @@
     "date": "2026-09-24"
   },
   "entry:ExhaustiveMatch": {
-    "hash": "faa879b5098804a3",
-    "date": "2026-09-24"
+    "hash": "9aa6afaa895d4dda",
+    "date": "2026-12-10"
   },
   "entry:ImportError": {
     "hash": "f5349978ac056e5c",
@@ -1044,8 +1156,8 @@
     "date": "2026-09-18"
   },
   "entry:LuauLimit": {
-    "hash": "6b8a8493f9569924",
-    "date": "2026-10-01"
+    "hash": "8c25a801981c2e14",
+    "date": "2026-12-10"
   },
   "entry:MacroError": {
     "hash": "84704bfe97c23b41",
@@ -1171,6 +1283,10 @@
     "hash": "c0f4229675bfc152",
     "date": "2026-09-26"
   },
+  "lint:unused_must_use": {
+    "hash": "b30a534abe7a9d06",
+    "date": "2026-12-10"
+  },
   "lint:deprecated_namespace": {
     "hash": "79fbf74802c33515",
     "date": "2026-09-09"
@@ -1224,8 +1340,8 @@
     "date": "2026-09-07"
   },
   "lint:manual_type_test": {
-    "hash": "89ad6eb42727fd3d",
-    "date": "2026-09-07"
+    "hash": "cc222dc9b1f949ce",
+    "date": "2026-12-10"
   },
   "lint:array_long_string": {
     "hash": "8fe97c151991c503",
@@ -1416,12 +1532,12 @@
     "date": "2026-10-23"
   },
   "slide:structs": {
-    "hash": "3a688ffff39cf9b3",
-    "date": "2026-11-16"
+    "hash": "7e6a96ff04d86010",
+    "date": "2026-12-10"
   },
   "slide:interfaces": {
-    "hash": "fefb8bb950416c46",
-    "date": "2026-11-16"
+    "hash": "c9cdb2f5eca826a8",
+    "date": "2026-12-10"
   },
   "slide:sugar": {
     "hash": "1cd16638bb3afa93",
@@ -1436,8 +1552,8 @@
     "date": "2026-10-23"
   },
   "slide:attributes": {
-    "hash": "a831f3a16bf47121",
-    "date": "2026-11-16"
+    "hash": "24e5cdf195e6e25e",
+    "date": "2026-12-10"
   },
   "slide:remotes": {
     "hash": "74627ba4f122ff71",
