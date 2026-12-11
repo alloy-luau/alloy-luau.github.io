@@ -172,7 +172,7 @@ export default function Home() {
             Each <a href="https://github.com/alloy-luau/alloy/releases">release on GitHub</a> has a zip for each
             platform. The <a href="https://github.com/alloy-luau/extensions">editor extensions</a> start the
             language server from PATH. In the 0.3.0 candidate the server is a command of the compiler,{" "}
-            <code>alloy lsp</code>, and Rokit installs it with <code>rokit add alloy-luau/alloy@0.3.0-rc</code>.{" "}
+            <code>alloy lsp</code>, and Rokit installs it with <code>rokit add alloy-luau/alloy@0.3.0-rc.2</code>.{" "}
             <Link href={docHref("install")}>The install page</Link> has the candidate and the build from source.
           </p>
         </div>

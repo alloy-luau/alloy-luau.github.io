@@ -155,14 +155,19 @@ if (stable) versions = versions.filter((r) => !r.prerelease || compare(r.version
 // One set of pages a minor line: the newest patch stands for the line.
 // The export writes about 60 MB for each release it shows, and GitHub
 // Pages stops at 1 GB.
+// A release has one candidate in the list: `0.3.0-rc.2` replaces
+// `0.3.0-rc`.
 const line = (v) => v.split(".").slice(0, 2).join(".");
 const lines = new Set();
+const candidates = new Set();
 
 versions = versions.filter((r) => {
-  if (r.prerelease) return true;
-  if (lines.has(line(r.version))) return false;
+  const seen = r.prerelease ? candidates : lines;
+  const key = r.prerelease ? r.version.split("-")[0] : line(r.version);
 
-  lines.add(line(r.version));
+  if (seen.has(key)) return false;
+
+  seen.add(key);
 
   return true;
 });
